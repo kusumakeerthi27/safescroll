@@ -57,3 +57,7 @@ with tab3:
     """)
     st.subheader("Model performance")
     st.image("reports/confusion_matrix.png", caption="Confusion matrix on the test set")
+    st.subheader("Common words by category")
+    from pathlib import Path
+    for img in sorted(Path("reports/wordclouds").glob("*.png")):
+        st.image(str(img), caption=img.stem.replace("_", " ").title())
