@@ -13,8 +13,7 @@ st.caption("AI-powered cyberbullying detection with sentiment analysis")
 def pretty(label):
     return label.replace("_cyberbullying", "").replace("_", " ").title()
 
-tab1, tab2, tab3 = st.tabs(["Single comment", "Batch (CSV)", "About"])
-
+tab1, tab2, tab3 = st.tabs(["Single comment", "Batch (CSV)", "About & Results"])
 with tab1:
     text = st.text_area("Paste a comment or post", height=130)
     if st.button("Analyze", type="primary"):
@@ -56,3 +55,5 @@ with tab3:
     ⚠️ This is a learning project. It can make mistakes, especially with sarcasm,
     slang, and context. It should support human moderators, not replace them.
     """)
+    st.subheader("Model performance")
+    st.image("reports/confusion_matrix.png", caption="Confusion matrix on the test set")
